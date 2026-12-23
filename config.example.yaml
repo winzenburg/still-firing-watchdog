@@ -1,0 +1,60 @@
+# still-firing-watchdog config. Copy to config.yaml and edit.
+# Any value written as ${NAME} is read from the environment variable NAME.
+
+broker: ibkr            # or: alpaca
+
+ibkr:
+  host: 127.0.0.1
+  port: 7497            # TWS paper 7497, TWS live 7496, IB Gateway paper 4002, live 4001
+  client_id: 99         # pick an id your strategy doesn't use
+  market_data_type: 1   # 1 live, 3 delayed (if you have no market data subscription)
+
+alpaca:
+  # Keys come from ALPACA_API_KEY and ALPACA_SECRET_KEY unless set here.
+  paper: true
+  data_feed: iex        # iex is free; sip needs a paid data plan
+
+symbols: [SPY, QQQ]
+
+check_interval_seconds: 15
+staleness_seconds: 120          # alert when a symbol has no new data for this long (market hours only)
+staleness_overrides:            # thinly traded symbols may need a longer window
+  # IWM: 300
+order_stuck_seconds: 60         # alert when an order sits unacknowledged this long
+# market_order_unfilled_seconds: 30   # optional: alert when an acknowledged market order sits unfilled
+connection_failures_before_alert: 3
+
+# Regular session, in market_timezone. Holidays are yours to list; the
+# watchdog doesn't ship an exchange calendar.
+market_timezone: America/New_York
+market_open: "09:30"
+market_close: "16:00"
+market_holidays: []             # e.g. ["2027-01-01"]
+
+# Times (market_timezone) when connection drops are expected, such as a
+# nightly broker reset or your gateway's scheduled restart. Nothing is
+# checked or alerted inside these windows.
+quiet_windows: []               # e.g. ["23:40-00:20"]
+
+instance_name: ""               # shown in alert titles if you run more than one watchdog
+
+alerts:
+  repeat_minutes: 30            # re-send an open problem this often (0 = once)
+  send_recovery: true
+  telegram:
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+  # ntfy:
+  #   topic: ${NTFY_TOPIC}      # pick a long random topic name: anyone who knows it can read it
+  #   server: https://ntfy.sh
+  #   token: ${NTFY_TOKEN}      # optional, for protected topics
+  # webhook:
+  #   - ${SLACK_WEBHOOK_URL}    # Slack incoming webhook (uses "text")
+  #   - ${DISCORD_WEBHOOK_URL}  # Discord webhook (uses "content")
+  # email:
+  #   smtp_host: smtp.example.com
+  #   smtp_port: 587
+  #   username: ${SMTP_USERNAME}
+  #   password: ${SMTP_PASSWORD}
+  #   from_addr: alerts@example.com
+  #   to_addrs: [you@example.com]

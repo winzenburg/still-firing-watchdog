@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "still-firing-watchdog"
+version = "0.1.0"
+description = "A read-only watchdog for trading bots on Interactive Brokers and Alpaca: alerts on stale data, dropped connections, and rejected or stuck orders."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+  "ib_async>=2.0",
+  "alpaca-py>=0.30",
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+still-firing-watchdog = "still_firing_watchdog.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
