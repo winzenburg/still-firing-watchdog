@@ -23,7 +23,7 @@ Alerts go to email, Telegram, ntfy or any webhook (Slack, Discord). Each problem
 Requires Python 3.11+ on Linux or macOS (Windows through WSL). Start on a paper account.
 
 ```bash
-git clone https://github.com/<owner>/still-firing-watchdog.git
+git clone https://github.com/winzenburg/still-firing-watchdog.git
 cd still-firing-watchdog
 pip install -e .
 cp config.example.yaml config.yaml   # set broker, symbols and alerts
@@ -80,6 +80,8 @@ Run it as its own process, on the same machine as TWS or IB Gateway or anywhere 
 - One broker connection per process. Run two processes to watch both brokers.
 - Market holidays and early closes are yours to list in the config.
 - Not tested on Windows outside WSL.
+- The Interactive Brokers side passes its automated tests but hasn't been run against a real paper account yet. The Alpaca side has, including a dropped connection and recovery.
+- Rejected and stuck order alerts have only been tested with simulated orders, on both brokers.
 
 ## Development
 
